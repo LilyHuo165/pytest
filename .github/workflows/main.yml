@@ -26,5 +26,5 @@ jobs:
         
     - name: Run Tests
       run: |
-        # 运行你的 pytest 测试
+        export PYTHONPATH=.:$PYTHONPATH
         pytest
