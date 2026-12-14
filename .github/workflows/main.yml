@@ -15,10 +15,10 @@ jobs:
         image: mysql:5.7
         env:
           MYSQL_ROOT_PASSWORD: root
-          MYSQL_DATABASE: your_test_db_name  # 替换为你代码里实际用的数据库名
+          MYSQL_ROOT_HOST: '%'      # 👈 新增这行，意思是允许任何 IP 以 root 身份登录
+          MYSQL_DATABASE: your_test_db_name  # 替换为你代码里的实际库名
         ports:
           - 3306:3306
-        # 健康检查：确保数据库真的启动好了，再让后面的步骤执行
         options: >-
           --health-cmd="mysqladmin ping"
           --health-interval=10s
