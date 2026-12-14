@@ -9,7 +9,6 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     # 核心：在云端启动一个 MySQL 5.7 容器
     services:
       mysql:
