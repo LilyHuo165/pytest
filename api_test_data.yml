@@ -1,7 +1,0 @@
-post_test_data:
-  - title: "foo"
-    body: "bar"
-    userId: 1
-    expected_title: "foo"
-    expected_body: "bar"
-    expected_userId: 1
