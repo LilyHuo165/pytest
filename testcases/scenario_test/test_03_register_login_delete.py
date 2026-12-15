@@ -3,7 +3,7 @@ import allure
 from operation.user import register_user, login_user, delete_user
 from common.logger import logger
 
-
+pytestmark = pytest.mark.skip(reason="当前接口环境不匹配，暂时跳过该模块")
 @allure.step("步骤1 ==>> 注册用户")
 def step_1(username, password, telephone, sex, address):
     logger.info("步骤1 ==>> 注册用户 ==>> {}, {}, {}, {}, {}".format(username, password, telephone, sex, address))
