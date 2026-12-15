@@ -1,0 +1,13 @@
+[2026-04-21 15:35:53,655][rest_client.py 117][INFO]: 接口请求地址 ==>> http://127.0.0.1:5000/login
+[2026-04-21 15:35:53,655][rest_client.py 118][INFO]: 接口请求方式 ==>> POST
+[2026-04-21 15:35:53,655][rest_client.py 119][INFO]: 接口请求头 ==>> {
+    "Content-Type": "application/x-www-form-urlencoded"
+}
+[2026-04-21 15:35:53,655][rest_client.py 120][INFO]: 接口请求 params 参数 ==>> null
+[2026-04-21 15:35:53,655][rest_client.py 121][INFO]: 接口请求体 data 参数 ==>> {
+    "username": "wintest",
+    "password": "123456"
+}
+[2026-04-21 15:35:53,655][rest_client.py 122][INFO]: 接口请求体 json 参数 ==>> null
+[2026-04-21 15:35:53,656][rest_client.py 123][INFO]: 接口上传附件 files 参数 ==>> None
+[2026-04-21 15:35:53,656][rest_client.py 124][INFO]: 接口 cookies 参数 ==>> null

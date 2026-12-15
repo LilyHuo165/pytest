@@ -1,0 +1,13 @@
+INFO     log:rest_client.py:117 接口请求地址 ==>> http://127.0.0.1:5000/login
+INFO     log:rest_client.py:118 接口请求方式 ==>> POST
+INFO     log:rest_client.py:119 接口请求头 ==>> {
+    "Content-Type": "application/x-www-form-urlencoded"
+}
+INFO     log:rest_client.py:120 接口请求 params 参数 ==>> null
+INFO     log:rest_client.py:121 接口请求体 data 参数 ==>> {
+    "username": "wintest",
+    "password": "123456"
+}
+INFO     log:rest_client.py:122 接口请求体 json 参数 ==>> null
+INFO     log:rest_client.py:123 接口上传附件 files 参数 ==>> None
+INFO     log:rest_client.py:124 接口 cookies 参数 ==>> null
