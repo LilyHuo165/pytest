@@ -2,23 +2,20 @@ from core.result_base import ResultBase
 from api.user import user
 from common.logger import logger
 
-
 def get_all_user_info():
     """
     获取全部用户信息
     :return: 自定义的关键字返回结果 result
     """
-    result = ResultBase()
-    res = user.list_all_users()
-    result.success = False
-    if res.json()["code"] == 0:
-        result.success = True
+    result = ResultBase()  # 创建ResultBase对象，存储返回结果
+    res = user.list_all_users()  # 调用API获取全部用户信息
+    result.success = False  # 默认成功标志为False
+    if res.status_code == 200:  # 判断返回码是否为0
+        result.success = True  # 如果返回码为0，表示成功
     else:
-        result.error = "接口返回码是 【 {} 】, 返回信息：{} ".format(res.json()["code"], res.json()["msg"])
-    result.msg = res.json()["msg"]
-    result.response = res
-    return result
-
+        result.error = "HTTP 状态码异常：{}".format(res.status_code)  # 错误信息
+    result.response = res  # 记录完整的响应
+    return result  # 返回封装的结果
 
 def get_one_user_info(username):
     """
@@ -26,18 +23,16 @@ def get_one_user_info(username):
     :param username:  用户名
     :return: 自定义的关键字返回结果 result
     """
-    result = ResultBase()
-    res = user.list_one_user(username)
-    result.success = False
-    if res.json()["code"] == 0:
-        result.success = True
+    result = ResultBase()  # 创建ResultBase对象
+    res = user.list_one_user(username)  # 获取单个用户信息
+    result.success = False  # 默认成功标志为False
+    if res.status_code == 200:
+        result.success = True  # 成功时设置为True
     else:
-        result.error = "查询用户 ==>> 接口返回码是 【 {} 】, 返回信息：{} ".format(res.json()["code"], res.json()["msg"])
-    result.msg = res.json()["msg"]
+        result.error = "HTTP 状态码异常：{}".format(res.status_code)  # 错误信息
     result.response = res
-    logger.info("查看单个用户 ==>> 返回结果 ==>> {}".format(result.response.text))
+    logger.info("查看单个用户 ==>> 返回结果 ==>> {}".format(result.response.text))  # 记录日志
     return result
-
 
 def register_user(username, password, telephone, sex="", address=""):
     """
@@ -49,28 +44,27 @@ def register_user(username, password, telephone, sex="", address=""):
     :param address: 联系地址
     :return: 自定义的关键字返回结果 result
     """
-    result = ResultBase()
-    json_data = {
+    result = ResultBase()  # 创建ResultBase对象
+    json_data = {  # 请求体内容
         "username": username,
         "password": password,
         "sex": sex,
         "telephone": telephone,
         "address": address
     }
-    header = {
+    header = {  # 请求头
         "Content-Type": "application/json"
     }
-    res = user.register(json=json_data, headers=header)
-    result.success = False
+    res = user.register(json=json_data, headers=header)  # 调用API进行注册
+    result.success = False  # 默认失败
     if res.json()["code"] == 0:
-        result.success = True
+        result.success = True  # 注册成功时标记为True
     else:
-        result.error = "接口返回码是 【 {} 】, 返回信息：{} ".format(res.json()["code"], res.json()["msg"])
+        result.error = "接口返回码是 【 {} 】, 返回信息：{} ".format(res.json()["code"], res.json()["msg"])  # 错误信息
     result.msg = res.json()["msg"]
     result.response = res
-    logger.info("注册用户 ==>> 返回结果 ==>> {}".format(result.response.text))
+    logger.info("注册用户 ==>> 返回结果 ==>> {}".format(result.response.text))  # 记录日志
     return result
-
 
 def login_user(username, password):
     """
@@ -79,26 +73,25 @@ def login_user(username, password):
     :param password: 密码
     :return: 自定义的关键字返回结果 result
     """
-    result = ResultBase()
-    payload = {
+    result = ResultBase()  # 创建ResultBase对象
+    payload = {  # 登录请求参数
         "username": username,
         "password": password
     }
     header = {
         "Content-Type": "application/x-www-form-urlencoded"
     }
-    res = user.login(data=payload, headers=header)
-    result.success = False
+    res = user.login(data=payload, headers=header)  # 调用API进行登录
+    result.success = False  # 默认失败
     if res.json()["code"] == 0:
-        result.success = True
-        result.token = res.json()["login_info"]["token"]
+        result.success = True  # 登录成功时标记为True
+        # result.token = res.json()["login_info"]["token"]  # 存储登录令牌
     else:
-        result.error = "接口返回码是 【 {} 】, 返回信息：{} ".format(res.json()["code"], res.json()["msg"])
+        result.error = "接口返回码是 【 {} 】, 返回信息：{} ".format(res.json()["code"], res.json()["msg"])  # 错误信息
     result.msg = res.json()["msg"]
     result.response = res
-    logger.info("登录用户 ==>> 返回结果 ==>> {}".format(result.response.text))
+    logger.info("登录用户 ==>> 返回结果 ==>> {}".format(result.response.text))  # 记录日志
     return result
-
 
 def update_user(id, admin_user, new_password, new_telephone, token, new_sex="", new_address=""):
     """
@@ -112,11 +105,11 @@ def update_user(id, admin_user, new_password, new_telephone, token, new_sex="", 
     :param new_address: 新联系地址
     :return: 自定义的关键字返回结果 result
     """
-    result = ResultBase()
+    result = ResultBase()  # 创建ResultBase对象
     header = {
         "Content-Type": "application/json"
     }
-    json_data = {
+    json_data = {  # 请求体内容
         "admin_user": admin_user,
         "password": new_password,
         "token": token,
@@ -124,17 +117,16 @@ def update_user(id, admin_user, new_password, new_telephone, token, new_sex="", 
         "telephone": new_telephone,
         "address": new_address
     }
-    res = user.update(id, json=json_data, headers=header)
-    result.success = False
+    res = user.update(id, json=json_data, headers=header)  # 调用API进行用户信息更新
+    result.success = False  # 默认失败
     if res.json()["code"] == 0:
-        result.success = True
+        result.success = True  # 更新成功时标记为True
     else:
-        result.error = "接口返回码是 【 {} 】, 返回信息：{} ".format(res.json()["code"], res.json()["msg"])
+        result.error = "接口返回码是 【 {} 】, 返回信息：{} ".format(res.json()["code"], res.json()["msg"])  # 错误信息
     result.msg = res.json()["msg"]
     result.response = res
-    logger.info("修改用户 ==>> 返回结果 ==>> {}".format(result.response.text))
+    logger.info("修改用户 ==>> 返回结果 ==>> {}".format(result.response.text))  # 记录日志
     return result
-
 
 def delete_user(username, admin_user, token):
     """
@@ -144,21 +136,97 @@ def delete_user(username, admin_user, token):
     :param token: 当前管理员用户的token
     :return: 自定义的关键字返回结果 result
     """
-    result = ResultBase()
-    json_data = {
+    result = ResultBase()  # 创建ResultBase对象
+    json_data = {  # 请求体内容
         "admin_user": admin_user,
         "token": token,
     }
     header = {
         "Content-Type": "application/json"
     }
-    res = user.delete(username, json=json_data, headers=header)
-    result.success = False
+    res = user.delete(username, json=json_data, headers=header)  # 调用API进行用户删除
+    result.success = False  # 默认失败
     if res.json()["code"] == 0:
-        result.success = True
+        result.success = True  # 删除成功时标记为True
     else:
-        result.error = "接口返回码是 【 {} 】, 返回信息：{} ".format(res.json()["code"], res.json()["msg"])
+        result.error = "接口返回码是 【 {} 】, 返回信息：{} ".format(res.json()["code"], res.json()["msg"])  # 错误信息
     result.msg = res.json()["msg"]
     result.response = res
-    logger.info("删除用户 ==>> 返回结果 ==>> {}".format(result.response.text))
+    logger.info("删除用户 ==>> 返回结果 ==>> {}".format(result.response.text))  # 记录日志
     return result
+
+def get_all_product():
+    result = ResultBase()
+    res = user.list_all_products()
+    result.success = False
+    if res.status_code == 200:
+        result.success = True
+    else:
+        result.error = "异常接口返回码：{}".format(res.status_code)
+    result.response = res
+    logger.info("查询全部商品 ===>> 返回结果 ==>> {}".format(result.response.text))
+    return result
+
+def get_one_product(product_id):
+    result = ResultBase()
+    res = user.list_one_products(product_id)
+    result.success = False
+    if res.status_code == 200:
+        result.success = True
+    else:
+        result.error = "接口未成功响应，响应码为{}".format(res.status_code)
+    result.response = res
+    logger.info("查询单个商品 ===>> 返回结果 ==>> {}".format(result.response.text))
+    return result
+
+def get_comments(postid):
+    result = ResultBase()
+    res = user.get_comments(postid)
+    result.success = False
+    if res.status_code == 200:
+        result.success = True
+    else:
+        result.error = "接口未成功响应，响应码为{}".format(res.status_code)
+    result.response = res
+    logger.info("查询id为{}".format(postid) + "的评论，返回结果 ===>> {}".format(result.response.text))
+    return result
+
+def get_one_user(id):
+    result = ResultBase()
+    res = user.query_one_user(id)
+    result.success = False
+    if res.status_code == 200:
+        result.success = True
+    else:
+        result.error = "接口未成功响应，响应码为{}".format(res.status_code)
+    result.response = res
+    logger.info("查询id为{}".format(id) + "的用户，返回结果 ===>> {}".format(result.response.text))
+    return result
+
+def create_article(title, body, user_id):
+    result = ResultBase()
+    header = {"Content-Type": "application/json"}
+    payload = {
+        "title": title,
+        "body": body,
+        "userId": user_id
+    }
+    res = user.create_article(headers = header, json = payload)
+    result.success = False
+    if res.status_code == 201:
+        result.success = True
+    else:
+        result.error = "接口未成功响应，响应码为{}".format(res.status_code)
+    result.response = res
+    logger.info("创建文章，返回结果 ===>> {}".format(result.response.text))
+    return result
+
+def get_all_articles():
+    result = ResultBase()
+    res = user.get_all_articles()
+    if res.status_code == 200:
+        result.success = True
+    else:
+        result.error = "接口未成功响应，响应码为{}".format(res.status_code)
+    result.response = res
+    logger.info("搜索全部文章，返回结果 ===>> {}".format(result.response.text))
