@@ -7,10 +7,12 @@ import sys
 # 获取当前文件所在目录的上一级目录，即项目的根目录
 BASE_PATH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_PATH)
+
 from api.user import user
-from common.mysql_operate import db as mysql_db
+# from common.mysql_operate import db as mysql_db  # 已注释：不再依赖数据库
 from common.read_data import data
 from common.logger import logger
+
 
 def get_data(yaml_file_name):
     """
@@ -55,12 +57,9 @@ def step_login(username, password):
     """
     logger.info("前置步骤 ==>> 管理员 {} 登录，返回信息 为：{}".format(username, password))
 
-@pytest.fixture(scope="session")
-def db_conn():
-    return mysql_db
 
 @pytest.fixture(scope="session")
-def login_fixture(db_conn):
+def login_fixture():
     """
     测试会话级别的前置步骤：
     - 读取管理员账户信息
@@ -80,55 +79,10 @@ def login_fixture(db_conn):
     step_login(username, password)  # 记录登录步骤
     yield loginInfo.json()  # 生成登录会话数据
 
-@pytest.fixture(scope="function")
-def insert_delete_user(db_conn):
-    """
-    用例前置步骤：
-    - 在数据库插入一条用户数据（用于后续删除测试）
-    - 执行后，在测试结束后删除该数据
-    """
-    insert_sql = base_data["init_sql"]["insert_delete_user"][0]  # 获取插入用户的 SQL 语句
-    db_conn.execute_db(insert_sql)  # 执行插入 SQL
-    step_first()  # 记录前置步骤
-    logger.info("删除用户操作：插入新用户--准备用于删除用户")
-    logger.info("执行前置SQL：{}".format(insert_sql))
-    yield
-    # 测试执行后，进行数据清理
-    del_sql = base_data["init_sql"]["insert_delete_user"][1]  # 获取删除用户的 SQL 语句
-    db_conn.execute_db(del_sql)  # 执行删除 SQL
-    step_last()  # 记录后置步骤
-    logger.info("删除用户操作：手工清理处理失败的数据")
-    logger.info("执行后置SQL：{}".format(del_sql))
 
-
-@pytest.fixture(scope="function")
-def delete_register_user(db_conn):
-    """
-    用例前置步骤：
-    - 在注册新用户前，先删除数据库中可能存在的相同用户
-    - 执行后，在测试结束后再删除一次，确保环境干净
-    """
-    del_sql = base_data["init_sql"]["delete_register_user"]  # 获取删除用户的 SQL 语句
-    db_conn.execute_db(del_sql)  # 执行删除 SQL
-    step_first()  # 记录前置步骤
-    logger.info("注册用户操作：清理用户--准备注册新用户")
-    logger.info("执行前置SQL：{}".format(del_sql))
-    yield
-    # 测试执行后，进行数据清理
-    db_conn.execute_db(del_sql)  # 重新执行删除 SQL
-    step_last()  # 记录后置步骤
-    logger.info("注册用户操作：删除注册的用户")
-    logger.info("执行后置SQL：{}".format(del_sql))
-
-
-@pytest.fixture(scope="function")
-def update_user_telephone(db_conn):
-    """
-    用例前置步骤：
-    - 由于手机号是唯一的，因此每次测试前需要修改手机号，以便测试用例可重复执行
-    """
-    update_sql = base_data["init_sql"]["update_user_telephone"]  # 获取更新手机号的 SQL 语句
-    db_conn.execute_db(update_sql)  # 执行更新 SQL
-    step_first()  # 记录前置步骤
-    logger.info("修改用户操作：手工修改用户的手机号，以便用例重复执行")
-    logger.info("执行SQL：{}".format(update_sql))
+# 以下数据库相关 fixture 已整体移除：
+# - db_conn
+# - insert_delete_user
+# - delete_register_user
+# - update_user_telephone
+# 如后续测试文件仍引用这些 fixture，需要同步删掉函数参数，或单独加 pytest.skip。
