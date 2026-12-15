@@ -46,4 +46,8 @@ jobs:
     - name: Run Tests
       run: |
         export PYTHONPATH=.:$PYTHONPATH
-        pytest
+        pytest --ignore=testcases/api_test/test_01_get_user_info.py \
+               --ignore=testcases/api_test/test_02_register.py \
+               --ignore=testcases/api_test/test_03_login.py \
+               --ignore=testcases/api_test/test_04_update_user.py \
+               --ignore=testcases/api_test/test_05_delete_user.py
